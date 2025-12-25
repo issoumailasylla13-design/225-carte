@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Logistique Côte d'Ivoire - Livraison & Tracking</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <div id="app">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h1>🇨🇮 Carte CI</h1>
+                <p class="subtitle">Logistique & Livraison</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Rechercher une ville..." />
+            </div>
+
+            <!-- Navigation & Tracking Controls -->
+            <div class="tracking-section">
+                <h3>🧭 Navigation GPS</h3>
+                <button id="trackLocationBtn" class="btn btn-primary">
+                    <span id="trackIcon">📍</span> Activer ma Position
+                </button>
+                <button id="startNavigationBtn" class="btn btn-success">
+                    🧭 Mode Navigation
+                </button>
+                <button id="simulateDeliveryBtn" class="btn btn-secondary">
+                    🚚 Simuler une Livraison
+                </button>
+                <div id="navigationStatus" class="nav-status hidden">
+                    <div class="nav-direction">
+                        <div id="compass" class="compass">🧭</div>
+                        <div id="nextTurn" class="next-turn">En attente...</div>
+                    </div>
+                    <div id="distanceToDestination" class="distance-info">—</div>
+                </div>
+            </div>
+
+            <!-- City List -->
+            <div class="city-list-container">
+                <h3>Villes Principales</h3>
+                <div id="cityList" class="city-list"></div>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <h4>Légende</h4>
+                <div class="legend-item">
+                    <span class="legend-marker capital"></span> Capitale
+                </div>
+                <div class="legend-item">
+                    <span class="legend-marker regional"></span> Hub Régional
+                </div>
+                <div class="legend-item">
+                    <span class="legend-marker town"></span> Ville
+                </div>
+                <div class="legend-item">
+                    <span class="legend-marker delivery"></span> En Livraison
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main id="map"></main>
+
+        <!-- Info Panel (Right Side) -->
+        <div id="infoPanel" class="info-panel hidden">
+            <button class="close-btn" id="closeInfo">✕</button>
+            <div id="infoPanelContent">
+                <h2 id="cityName">—</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Population</span>
+                        <span class="info-value" id="cityPopulation">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Région</span>
+                        <span class="info-value" id="cityRegion">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Département</span>
+                        <span class="info-value" id="cityDepartment">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Zone de Livraison</span>
+                        <span class="info-value" id="cityZone">—</span>
+                    </div>
+                </div>
+                <div class="logistics-info">
+                    <h3>📦 Informations Logistiques</h3>
+                    <p id="cityLogistics">—</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Panel -->
+        <div id="routePanel" class="route-panel hidden">
+            <button class="close-btn" id="closeRoute">✕</button>
+            <h3>🚛 Itinéraire</h3>
+            <div id="routeInfo">
+                <div class="route-item">
+                    <span class="route-label">Distance:</span>
+                    <span id="routeDistance">—</span>
+                </div>
+                <div class="route-item">
+                    <span class="route-label">Temps estimé:</span>
+                    <span id="routeTime">—</span>
+                </div>
+                <div class="route-item">
+                    <span class="route-label">De:</span>
+                    <span id="routeFrom">—</span>
+                </div>
+                <div class="route-item">
+                    <span class="route-label">Vers:</span>
+                    <span id="routeTo">—</span>
+                </div>
+            </div>
+            <button id="clearRouteBtn" class="btn btn-danger">Effacer l'itinéraire</button>
+        </div>
+
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <!-- City Data -->
+    <script src="cities.js"></script>
+
+    <!-- Zone Data -->
+    <script src="zones.js"></script>
+
+    <!-- Main Application -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
